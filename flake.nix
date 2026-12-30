@@ -8,14 +8,14 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      version = "0.0.19";
+      version = "0.0.27";
       # GNU ld rejects the 0.0.19 dev archive (anomalyco/blood#59).
       clang = pkgs.clang.override { bintools = pkgs.llvmPackages.bintools; };
       source = pkgs.fetchFromGitHub {
         owner = "anomalyco";
         repo = "blood";
         tag = "v${version}";
-        hash = "sha256-fkkoHXXP4HP/PY4C1gzUXuVzPj5fdqMgUkXZyRf23iE=";
+        hash = "sha256-onDZC4SWZTPl+WukxfovIW8tPT4YfK7+IycLfOce7hY=";
       };
       blood = pkgs.stdenvNoCC.mkDerivation {
         pname = "blood";
@@ -23,7 +23,7 @@
 
         src = pkgs.fetchurl {
           url = "https://github.com/anomalyco/blood/releases/download/v${version}/blood-${version}-linux-x86_64.tar.gz";
-          hash = "sha256-HtnBoi8mpd4EkBoM0qxOXchvx03BFRIx0wzAH4ihucg=";
+          hash = "sha256-z47YQkt6a/KEJcNGS6n01MAFvQo8QkoU32Euzg4oh4o=";
         };
 
         sourceRoot = ".";
